@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة المنتجات</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="notes">
+    <p>
+      ملاحظة: لكي يتم عرض الموقع بشكل افضل يرجى فتح الموقع على جهاز الكمبيوتر او قم بتفعيل خاصية ( اصدار الموقع الالكتروني ) من المتصفح.
+    </p>
+  </div>
+  <div class="crud">
+    <div class="head">
+    <h2>إدارة المنتجات</h2>
+    <p>
+      يمكن إضافة وحذف وتعديل المنتجات
+    </p>
+  </div>
+  
+    <div class="inputs">
+      <input type="text" id="title" placeholder="اسم المنتج" required/>
+      <div class="price">
+        <input onkeyup="getTotel()" type="number" id="price" placeholder="سعر المنتج" required/>
+        <input onkeyup="getTotel()" type="number" id="taxes" placeholder="الضرائب"/>
+        <input onkeyup="getTotel()" type="number" id="ads" placeholder="الإعلانات"/>
+        <input onkeyup="getTotel()" type="number" id="discount" placeholder="الخصم"/>
+        <small id="total"></small>
+      </div>
+      <input type="number" id="count" placeholder="العدد"/>
+      <input type="text" id="category" placeholder="الفئة" required/>
+      <button id="submit">
+        إنشاء منتج
+        </button>
+    </div>
+    
+    <div class="outputs">
+      <div class="searchBlock">
+        <input onkeyup="searchData(this.value)" type="text" id="search" placeholder="البحث عن منتج">
+        <div class="btnSearch">
+          <button onclick="getSearchMood(this.id)" id="searchTitle">
+            البحث بأسم المنتج
+          </button>
+          <button onclick="getSearchMood(this.id)" id="searchCategory">
+            البحث من خلال فئة المنتج
+          </button>
+        </div>
+      </div>
+      <div id="deleteAll">
+        
+      </div>
+      <table>
+        <tr>
+          <th>الرقم</th>
+          <th>الإسم</th>
+          <th>السعر</th>
+          <th>الضرائب</th>
+          <th>الإعلانات</th>
+          <th>الخصم</th>
+          <th>المجموع</th>
+          <th>الفئة</th>
+          <th>تعديل</th>
+          <th>حذف</th>
+        </tr>
+        
+        <tbody id="tbody">
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+ <script src="main.js"></script>
+</body>
+</html>
